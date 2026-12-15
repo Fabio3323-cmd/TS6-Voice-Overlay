@@ -110,7 +110,7 @@ final class Remote {
     auth.addProperty("type", "auth");
     payload.addProperty("identifier", "dev.voicepanel.tsvoice");
     payload.addProperty("name", "TS6 Voice Overlay");
-    payload.addProperty("version", "1.3.1");
+    payload.addProperty("version", "1.0.0");
     payload.addProperty("description", description);
     content.addProperty("apiKey", key);
     payload.add("content", content);

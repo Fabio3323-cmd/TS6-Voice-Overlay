@@ -1,6 +1,6 @@
 # Data and permissions
 
-TS6 Voice Overlay 1.3.1 by Fabio3323
+TS6 Voice Overlay 1.0.0 by Fabio3323
 
 ## Local connection
 

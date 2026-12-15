@@ -1,6 +1,6 @@
 # TS6 Voice Overlay
 
-**Fabio3323** · 1.3.1 · `tsvoice`
+**Fabio3323** · 1.0.0 · `tsvoice`
 
 ## Deutsch
 
@@ -44,9 +44,9 @@ Die Verbindung läuft lokal über Port 5899 oder deinen eingestellten Port. Du b
 
 Unabhängiges Community-Addon von Fabio3323.
 
-### Versionshinweise 1.3.1
+### Versionshinweise 1.0.0
 
-Neues Sprechblasen-Icon. Beim Wechsel auf einen noch nicht geladenen Server wartet die Anzeige auf dessen Teilnehmerliste. Das Widget berücksichtigt die Deaktivierung durch LabyMod auch im Editor. Bei einer überfüllten Ereigniswarteschlange wird die Verbindung neu aufgebaut.
+Erste öffentliche Version mit Sprecheranzeige, Statussymbolen, optionalen Rängen unter Windows und Streamer-Modus. Wähle zwischen einem gemeinsamen Panel und frei schwebenden Namen.
 
 ## English
 
@@ -90,6 +90,6 @@ The addon connects locally on port 5899 by default. It stores a pairing key on y
 
 An independent community addon by Fabio3323.
 
-### Release notes 1.3.1
+### Release notes 1.0.0
 
-New speech bubble icon. When switching to a server that is still loading, the widget waits for the correct member list. The widget respects deactivation in the editor too. The connection now resets if the event queue fills up.
+First public release with speaker highlighting, status icons, optional rank labels on Windows and streamer mode. Choose a shared panel or floating names.

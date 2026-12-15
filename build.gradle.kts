@@ -6,7 +6,7 @@ plugins {
 val versions = providers.gradleProperty("net.labymod.minecraft-versions").get().split(";")
 
 group = "dev.voicepanel"
-version = providers.environmentVariable("VERSION").getOrElse("1.3.1")
+version = providers.environmentVariable("VERSION").getOrElse("1.0.0")
 
 labyMod {
     defaultPackageName = "dev.voicepanel"

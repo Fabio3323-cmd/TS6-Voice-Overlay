@@ -8,7 +8,7 @@
 | Autor | Fabio3323 |
 | Namespace | `tsvoice` |
 | Hauptklasse | `dev.voicepanel.core.VoiceAddon` |
-| Version | 1.3.1 |
+| Version | 1.0.0 |
 | Kategorie als Vorschlag | HUD oder Kommunikation |
 | Sprachen | Englisch als Standard, Deutsch |
 | Suchbegriffe als Vorschlag | TeamSpeak, TS6, voice, channel, overlay, HUD |
@@ -24,9 +24,9 @@ Siehe [Prüfbericht](Richtliniencheck.md) für Nachweise und offene Punkte.
 
 ## 1. Mit dem normalen Client testen
 
-Den [Produktionstest](https://dev.labymod.net/pages/addon/publishing/testing/) vor dem Einreichen mit der neuen Version durchführen. LabyMod schließen und von TS6 Voice Overlay nur die neue Release-JAR in `%APPDATA%\.minecraft\labymod-neo\addons` belassen. Andere Addons unverändert lassen. Die alte TS6-Version außerhalb des Addon-Ordners aufheben. Im normalen Launcher starten und die folgenden Punkte prüfen.
+Den [Produktionstest](https://dev.labymod.net/pages/addon/publishing/testing/) vor dem Einreichen mit der neuen Version durchführen. LabyMod schließen und von TS6 Voice Overlay nur die neue Release-JAR in `%APPDATA%\.minecraft\labymod-neo\addons` belassen. Andere Addons unverändert lassen. Auch Testversionen mit dem Namen TS6 Voice Panel vorher aus diesem Ordner nehmen. Die alte TS6-Version außerhalb des Addon-Ordners aufheben. Im normalen Launcher starten und die folgenden Punkte prüfen.
 
-- [ ] In der Addon-Liste steht Version 1.3.1. Das Widget lässt sich bewegen und skalieren.
+- [ ] In der Addon-Liste steht Version 1.0.0. Das Widget lässt sich bewegen und skalieren.
 - [ ] Remote Apps verbindet sich. Channelwechsel, zwei gleichzeitige Sprecher, Mikrofon aus, Ton aus und AFK verändern die passenden Zeilen.
 - [ ] Beide Layouts mit Deckkraft 0 und 100 testen. Der Hintergrund bleibt beim Verschieben am Widget. Der Channelname und der Zähler lassen sich unabhängig schalten.
 - [ ] Bei einem Teilnehmerlimit von eins wird ein aktiver Sprecher bevorzugt. Die Restzahl stimmt. Allein im Channel und bei Stille funktionieren die Filter.

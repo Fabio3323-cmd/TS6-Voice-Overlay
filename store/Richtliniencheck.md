@@ -1,4 +1,4 @@
-# TS6 Voice Overlay 1.3.1 · Prüfung vom 15. Dezember 2026
+# TS6 Voice Overlay 1.0.0 · Prüfung vom 15. Dezember 2026
 
 **Ergebnis** · Die lokale Prüfung hat keinen eindeutigen Verstoß gegen die veröffentlichten Addon-Richtlinien ergeben. Die Produktionsprüfung mit TeamSpeak, der Build im öffentlichen Repository und die Freigabe durch Laby stehen noch aus.
 
@@ -15,7 +15,7 @@
 ## Prüfumfang
 
 - Lokaler Gradle-Build und `createReleaseJar` erfolgreich. 14 JUnit-Tests mit synthetischen Daten bestanden, darunter zwei neue Fälle für noch nicht geladene Server. Keine Aussage über die Leistung bei realen Sprachereignissen.
-- Der Entwicklungsclient für Minecraft 1.21.11 hat in einer separaten Testkopie das Addon initialisiert und die Ressourcen geladen. Es wurde keine echte Kopplung in dieser Testkopie durchgeführt. Die Kopie mit Beispieldaten ist weder Teil der Release-JAR noch des Quellpakets.
+- Der Entwicklungsclient für Minecraft 1.21.11 hat vor der Umbenennung in einer separaten Testkopie das Addon initialisiert und die Ressourcen geladen. Es wurde keine echte Kopplung in dieser Testkopie durchgeführt. Die Kopie mit Beispieldaten ist weder Teil der Release-JAR noch des Quellpakets.
 - Der Build meldet Hinweise zu Gradle-Funktionen, nativem Zugriff der Build-Werkzeuge und Java-17-Annotationsprozessoren. Diese stellen keine fehlgeschlagenen Tests dar.
 - Die Release-Metadaten enthalten `file_system`, `external_servers_access` und `external_servers_get`. Die Gründe stehen in [PRIVACY.md](../PRIVACY.md).
 - Die Store-Vorschauen beruhen auf drei vom Autor bereitgestellten Spielaufnahmen. Die HUD-Elemente mit fiktiven Namen wurden separat aus dem Widget-Layout und den Originalsymbolen dargestellt.

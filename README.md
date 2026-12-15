@@ -1,6 +1,6 @@
 # TS6 Voice Overlay
 
-[LabyMod 4](https://dev.labymod.net/pages/addon/) · TeamSpeak 6 · Version 1.3.1 · Fabio3323
+[LabyMod 4](https://dev.labymod.net/pages/addon/) · TeamSpeak 6 · Version 1.0.0 · Fabio3323
 
 See who is speaking in your TeamSpeak channel while playing Minecraft. The widget shows a green speaker ring, individual microphone, sound, local mute, away and recording indicators, plus optional channel and member counts.
 
@@ -11,7 +11,7 @@ See who is speaking in your TeamSpeak channel while playing Minecraft. The widge
 ## Quick start
 
 1. Enable **Remote Apps** in the TeamSpeak 6 desktop client. The default local port is `5899`.
-2. Install the release JAR in the LabyMod 4 addons folder. Keep only one version of TS6 Voice Overlay. Restart the client.
+2. Install the release JAR in the LabyMod 4 addons folder. Remove any older test build of TS6 Voice Panel from that folder first. Both names use the same widget ID and settings. Restart the client.
 3. Accept the **TS6 Voice Overlay** pairing request in TeamSpeak.
 4. Join a voice channel. Add **TS6 Voice Overlay** in the LabyMod widget editor and drag it into position.
 
