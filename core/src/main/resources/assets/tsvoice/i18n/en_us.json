@@ -1,0 +1,122 @@
+{
+  "tsvoice": {
+    "hudWidget": {
+      "tsvoice": {
+        "name": "TS6 Voice Overlay",
+        "description": "See who is speaking in your TeamSpeak 6 channel."
+      }
+    },
+    "settings": {
+      "header": {
+        "display": {
+          "name": "Layout"
+        },
+        "people": {
+          "name": "Members"
+        },
+        "privacy": {
+          "name": "Privacy and ranks"
+        },
+        "connection": {
+          "name": "Connection"
+        }
+      },
+      "enabled": {
+        "name": "Enabled",
+        "description": "Connect the widget to the local TeamSpeak client."
+      },
+      "showChannel": {
+        "name": "Show channel name",
+        "description": "Applies to both layouts. Streamer mode hides the name."
+      },
+      "showCount": {
+        "name": "Show member count",
+        "description": "Includes everyone in the channel, even hidden members."
+      },
+      "compact": {
+        "name": "Compact rows",
+        "description": "Use smaller avatars and tighter spacing."
+      },
+      "panelBackground": {
+        "name": "Panel background",
+        "description": "Turn off for floating names."
+      },
+      "nameBackground": {
+        "name": "Individual name backgrounds",
+        "description": "Only applies to floating names. Disable both backgrounds for a transparent HUD."
+      },
+      "opacity": {
+        "name": "Background opacity (%)",
+        "description": "Adjusts only the background, keeping text and icons legible."
+      },
+      "showSelf": {
+        "name": "Show myself"
+      },
+      "speakersOnly": {
+        "name": "Only show speakers",
+        "description": "Hide the widget during silence."
+      },
+      "speakersFirst": {
+        "name": "Speakers first",
+        "description": "When the list is full, speakers always get priority."
+      },
+      "hideAway": {
+        "name": "Hide away members",
+        "description": "People who are speaking stay visible."
+      },
+      "hideAlone": {
+        "name": "Hide when alone"
+      },
+      "hideOffline": {
+        "name": "Hide when disconnected"
+      },
+      "limit": {
+        "name": "Maximum members",
+        "description": "Additional members are shown as a count below the list."
+      },
+      "streamer": {
+        "name": "Streamer mode",
+        "description": "Use numbered aliases, hide channel and ranks, and pause reading the TeamSpeak window."
+      },
+      "showGroups": {
+        "name": "Show ranks"
+      },
+      "autoGroups": {
+        "name": "Read ranks from TeamSpeak (Windows)",
+        "description": "Uses Windows accessibility to read visible rank labels in the channel tree locally. Open your TeamSpeak channel if labels are missing."
+      },
+      "groupMap": {
+        "name": "Optional group labels",
+        "description": "Fallback for missing labels. Example 7=Admin,12=Support."
+      },
+      "homeOnly": {
+        "name": "Limit fallback labels to first server",
+        "description": "Apply custom labels only on the first active server of this Remote Apps connection."
+      },
+      "showIds": {
+        "name": "Group IDs instead of ranks",
+        "description": "Useful when setting up custom labels."
+      },
+      "port": {
+        "name": "Remote Apps port",
+        "description": "Default 5899. Enter 1024 to 65535. Toggle the addon off and on to reconnect after changing the port."
+      }
+    },
+    "hud": {
+      "offline": "Check Remote Apps",
+      "approval": "Allow in TeamSpeak",
+      "denied": "Access denied. Re-enable the addon.",
+      "online": "No channel",
+      "preview": "Preview",
+      "silent": "No one speaking",
+      "empty": "No visible members",
+      "rank": "Open the TS channel to read ranks",
+      "more": "+ %s more",
+      "count": "%s in channel",
+      "alias": "Member %s",
+      "self": "Me",
+      "pairing": "Shows channel members and voice status in the LabyMod HUD.",
+      "invalid": "Invalid Remote Apps port"
+    }
+  }
+}

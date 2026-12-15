@@ -1,0 +1,27 @@
+„Ich bin am Portal!“ Ein grüner Ring zeigt dir sofort, wer das gerade gesagt hat. **TS6 Voice Overlay** blendet deinen aktuellen TeamSpeak-6-Channel in Minecraft ein. Du kannst im Spiel bleiben, während du siehst, wer mit dir im Channel ist und wer gerade spricht.
+
+**Dein Channel auf einen Blick**
+
+- Erkenne an den Symbolen, wer sein Mikrofon oder seinen Ton ausgeschaltet hat, lokal stummgeschaltet oder abwesend ist. Eine von TeamSpeak gemeldete Aufnahme hat ein eigenes Symbol.
+- Blende Channelname und Teilnehmerzahl unabhängig voneinander ein. Die Zahl zählt auch ausgeblendete Personen mit.
+- Unter Windows kannst du sichtbare Ränge aus dem TeamSpeak-Channelbaum übernehmen. Dafür musst du keine IDs eintragen. Das Auslesen ist bei einer Neuinstallation ausgeschaltet und hängt von der TeamSpeak-Ansicht ab.
+
+**So viel Platz, wie du brauchst**
+
+Zieh das Widget an deine Lieblingsposition. Mit einem gemeinsamen Hintergrund bleibt die Liste auch vor hellem Himmel lesbar. Für frei schwebende Namen schaltest du „Gemeinsamer Hintergrund“ und „Einzelne Namensflächen“ aus.
+
+Im großen Channel kannst du Sprecher nach oben holen oder nur die zeigen, die gerade reden. Begrenze die Liste auf 1 bis 20 Personen, nutze kompakte Zeilen oder blende das Widget aus, wenn du allein bist.
+
+**Für deinen Stream**
+
+Der Streamer-Modus ersetzt Namen im Widget durch „Ich“ und nummerierte Personen. Channelname und Ränge verschwinden. Das Auslesen der Ränge pausiert. Andere Anzeigen wie der Minecraft-Chat bleiben unverändert.
+
+**In drei Schritten starten**
+
+1. Aktiviere in der TeamSpeak-6-Desktop-App **Remote Apps**. Lass TeamSpeak und Minecraft auf demselben Rechner laufen.
+2. Aktiviere das Addon und bestätige in TeamSpeak die Anfrage von **TS6 Voice Overlay**.
+3. Betritt einen Sprachchannel und füge das Widget im LabyMod-Widget-Editor hinzu.
+
+Die Verbindung läuft lokal über Port 5899 oder deinen eingestellten Port. Du brauchst kein Server-Plugin. Das Addon speichert den Kopplungsschlüssel lokal und hat keinen Zugriff auf dein Mikrofon.
+
+Unabhängiges Community-Addon von Fabio3323.

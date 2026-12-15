@@ -1,0 +1,46 @@
+plugins {
+    id("net.labymod.labygradle")
+    id("net.labymod.labygradle.addon")
+}
+
+val versions = providers.gradleProperty("net.labymod.minecraft-versions").get().split(";")
+
+group = "dev.voicepanel"
+version = providers.environmentVariable("VERSION").getOrElse("1.3.1")
+
+labyMod {
+    defaultPackageName = "dev.voicepanel"
+
+    minecraft {
+        registerVersion(versions.toTypedArray()) {
+            runs {
+                getByName("client") {
+                    // When the property is set to true, you can log in with a Minecraft account
+                    // devLogin = true
+                }
+            }
+        }
+    }
+
+    addonInfo {
+        namespace = "tsvoice"
+        displayName = "TS6 Voice Overlay"
+        author = "Fabio3323"
+        description = "See who is speaking in your TeamSpeak 6 channel, with live mute and away icons in a customizable HUD."
+        minecraftVersion = "*"
+        version = rootProject.version.toString()
+    }
+}
+
+subprojects {
+    plugins.apply("net.labymod.labygradle")
+    plugins.apply("net.labymod.labygradle.addon")
+
+    group = rootProject.group
+    version = rootProject.version
+
+    extensions.findByType(JavaPluginExtension::class.java)?.apply {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+}

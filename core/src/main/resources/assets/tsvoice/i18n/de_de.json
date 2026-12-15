@@ -1,0 +1,122 @@
+{
+  "tsvoice": {
+    "hudWidget": {
+      "tsvoice": {
+        "name": "TS6 Voice Overlay",
+        "description": "Zeigt dir, wer in deinem TeamSpeak-6-Channel spricht."
+      }
+    },
+    "settings": {
+      "header": {
+        "display": {
+          "name": "Ansicht"
+        },
+        "people": {
+          "name": "Teilnehmer"
+        },
+        "privacy": {
+          "name": "Privatsphäre und Ränge"
+        },
+        "connection": {
+          "name": "Verbindung"
+        }
+      },
+      "enabled": {
+        "name": "Aktiviert",
+        "description": "Verbinde das Widget mit dem lokalen TeamSpeak-Client."
+      },
+      "showChannel": {
+        "name": "Channelnamen anzeigen",
+        "description": "Gilt für beide Ansichten. Im Streamer-Modus bleibt der Name verborgen."
+      },
+      "showCount": {
+        "name": "Personenzahl anzeigen",
+        "description": "Zählt alle Personen im Channel, auch ausgeblendete."
+      },
+      "compact": {
+        "name": "Kompakte Zeilen",
+        "description": "Kleinere Avatare und geringerer Zeilenabstand."
+      },
+      "panelBackground": {
+        "name": "Gemeinsamer Hintergrund",
+        "description": "Aus zeigt freistehende Namen wie in einem Sprach-Overlay."
+      },
+      "nameBackground": {
+        "name": "Einzelne Namensflächen",
+        "description": "Nur bei freistehenden Namen. Für volle Transparenz beide Hintergründe ausschalten."
+      },
+      "opacity": {
+        "name": "Deckkraft in %",
+        "description": "Passt die Fläche hinter dem Text an. Namen und Symbole bleiben lesbar."
+      },
+      "showSelf": {
+        "name": "Mich selbst anzeigen"
+      },
+      "speakersOnly": {
+        "name": "Nur aktive Sprecher",
+        "description": "Blendet das Widget bei Stille aus."
+      },
+      "speakersFirst": {
+        "name": "Sprecher nach oben",
+        "description": "Bei voller Liste bleiben Sprecher immer sichtbar, soweit Platz ist."
+      },
+      "hideAway": {
+        "name": "Abwesende ausblenden",
+        "description": "Wer gerade spricht, bleibt sichtbar."
+      },
+      "hideAlone": {
+        "name": "Ausblenden, wenn ich allein bin"
+      },
+      "hideOffline": {
+        "name": "Ohne Channel ausblenden"
+      },
+      "limit": {
+        "name": "Maximale Zeilenzahl",
+        "description": "Weitere Personen erscheinen als Zahl unter der Liste."
+      },
+      "streamer": {
+        "name": "Streamer-Modus",
+        "description": "Ersetzt Namen durch Nummern. Verbirgt Channel und Ränge und pausiert das Auslesen des TeamSpeak-Fensters."
+      },
+      "showGroups": {
+        "name": "Ränge anzeigen"
+      },
+      "autoGroups": {
+        "name": "Ränge aus TeamSpeak lesen (Windows)",
+        "description": "Liest lokal die sichtbaren Rangtexte im Channelbaum über Windows-Barrierefreiheit. Öffne bei fehlenden Rängen einmal deinen Channel."
+      },
+      "groupMap": {
+        "name": "Optionale Gruppennamen",
+        "description": "Ersatz für fehlende Rangtexte. Beispiel 7=Admin,12=Support."
+      },
+      "homeOnly": {
+        "name": "Ersatznamen auf ersten Server beschränken",
+        "description": "Verwendet eigene Zuordnungen nur auf dem ersten aktiven Server dieser Remote-Apps-Verbindung."
+      },
+      "showIds": {
+        "name": "Gruppen-IDs statt Rängen",
+        "description": "Hilft bei der Einrichtung eigener Gruppennamen."
+      },
+      "port": {
+        "name": "Remote-Apps-Port",
+        "description": "Standard 5899. Zulässig sind 1024 bis 65535. Nach einer Änderung das Addon aus- und einschalten."
+      }
+    },
+    "hud": {
+      "offline": "Remote Apps prüfen",
+      "approval": "In TeamSpeak erlauben",
+      "denied": "Zugriff verweigert. Addon neu aktivieren.",
+      "online": "Kein Channel",
+      "preview": "Vorschau",
+      "silent": "Niemand spricht",
+      "empty": "Keine sichtbaren Personen",
+      "rank": "Für Ränge TS-Channel öffnen",
+      "more": "+ %s weitere",
+      "count": "%s im Channel",
+      "alias": "Person %s",
+      "self": "Ich",
+      "pairing": "Zeigt Teilnehmer und Sprachstatus im LabyMod-HUD.",
+      "invalid": "Ungültiger Remote-Apps-Port"
+    }
+  }
+}
