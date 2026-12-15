@@ -17,10 +17,11 @@ final class Roster {
       boolean localMute,
       boolean recording,
       List<String> groups,
+      String channelGroup,
       int alias) {}
 
-  record Channel(String name, List<Person> people, boolean home, String server) {
-    static final Channel EMPTY = new Channel("", List.of(), false, "");
+  record Channel(String name, List<Person> people, boolean home, String server, String id) {
+    static final Channel EMPTY = new Channel("", List.of(), false, "", "");
   }
 
   private static final Pattern UNSAFE = Pattern.compile("§.|[\\p{Cc}\\p{Cf}§]");
@@ -55,7 +56,7 @@ final class Roster {
   }
 
   private static final class Client {
-    String name = "", channel = "";
+    String name = "", channel = "", channelGroup = "";
     int alias;
     List<String> groups = List.of();
     boolean talking, mic, sound, outputOnly, away, localMute, recording, query, input;
@@ -63,7 +64,7 @@ final class Roster {
     void apply(JsonObject props) {
       if (props.has("serverGroups")) {
         JsonElement raw = props.get("serverGroups");
-        List<String> ids = new ArrayList<>();
+        Set<String> ids = new LinkedHashSet<>();
         if (raw.isJsonPrimitive()) {
           for (String token : raw.getAsString().split(",")) {
             if (token.strip().matches("[0-9]+")) ids.add(token.strip());
@@ -88,6 +89,7 @@ final class Roster {
       boolean on = yes(value);
       switch (key) {
         case "nickname" -> name = label(value);
+        case "channelGroupId" -> channelGroup = value;
         case "flagTalking", "talkStatus" -> talking = on;
         case "inputMuted" -> mic = on;
         case "outputMuted" -> sound = on;
@@ -229,7 +231,23 @@ final class Roster {
       case "clientSelfPropertyUpdated" -> {
         String flag = str(p, "flag"), value = str(p, "newValue");
         if (flag.equals("inputHardware") && yes(value)) active = id;
-        if (valid(s.self)) s.client(s.self).property(flag, value);
+        if (valid(s.self)) {
+          Client self = s.client(s.self);
+          if (flag.equals("serverGroups") && p.has("newValue")) {
+            JsonObject changed = new JsonObject();
+            changed.add(flag, p.get("newValue"));
+            self.apply(changed);
+          } else self.property(flag, value);
+        }
+      }
+      case "clientChannelGroupChanged" -> {
+        String member = valid(who) ? who : str(p, "targetClientId");
+        Client client = s.clients.get(member);
+        if (client == null) break;
+        String channel = str(p, "channelId");
+        if (valid(channel) && !channel.equals(client.channel)) break;
+        if (p.has("channelGroupId")) client.channelGroup = str(p, "channelGroupId");
+        else return true;
       }
       case "clientMoved" -> {
         if (!valid(who) || !p.has("newChannelId")) break;
@@ -239,7 +257,10 @@ final class Roster {
           break;
         }
         Client c = s.client(who);
-        if (!next.equals(c.channel)) c.talking = false;
+        if (!next.equals(c.channel)) {
+          c.talking = false;
+          c.channelGroup = "";
+        }
         c.channel = next;
         c.apply(obj(obj(p, "clientInfo"), "properties"));
         c.apply(obj(p, "properties"));
@@ -292,6 +313,7 @@ final class Roster {
               c.localMute,
               c.recording,
               c.groups,
+              c.channelGroup,
               c.alias));
     }
     list.sort(
@@ -302,6 +324,7 @@ final class Roster {
         s.names.getOrDefault(channel, "TeamSpeak 6"),
         List.copyOf(list),
         !firstServer.isBlank() && firstServer.equals(s.identity),
-        s.identity);
+        s.identity,
+        channel);
   }
 }

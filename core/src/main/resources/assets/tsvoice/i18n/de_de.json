@@ -115,7 +115,7 @@
       "count": "%s im Channel",
       "alias": "Person %s",
       "self": "Ich",
-      "pairing": "Zeigt Teilnehmer und Sprachstatus im LabyMod-HUD.",
+      "pairing": "Zeigt Teilnehmer und Sprachstatus im HUD des Laby Client.",
       "invalid": "Ungültiger Remote-Apps-Port"
     }
   }

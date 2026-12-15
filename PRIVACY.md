@@ -10,7 +10,7 @@ TeamSpeak can supply a snapshot of more than one server and channel. The addon k
 
 ## Local files
 
-LabyMod saves display preferences and any custom group labels in the addon configuration. The pairing credential is a separate local text file. It is not encrypted by the addon. Do not share it or include it in support archives.
+Laby Client saves display preferences and any custom group labels in the addon configuration. The pairing credential is a separate local text file. It is not encrypted by the addon. Do not share it or include it in support archives.
 
 - Windows — `%LOCALAPPDATA%\TS6VoicePanel\remote-<port>.key`
 - Without LOCALAPPDATA — `~/.config/TS6VoicePanel/remote-<port>.key`
@@ -21,11 +21,13 @@ Disable the addon to stop its connection. To remove an authorization, revoke the
 
 The Windows reader uses JNA and Microsoft UI Automation to read list-item labels from the TeamSpeak window and match visible prefix or suffix text to current channel members. It runs on a separate thread, never types, clicks or takes screenshots, and keeps matches in memory. Minimized windows, hidden ranks, unverified processes and UI changes can prevent a match. Remote Apps group IDs alone cannot supply every rank name.
 
+The addon associates labels with a server, channel ID, session alias, nickname and group IDs. A missing label expires individually after about 90 seconds. Duplicate nicknames in the same channel are skipped. No labels are shared between users or written to disk by the reader.
+
 New installations start with the reader off. Existing users retain their saved preference. Switch off **Read ranks from TeamSpeak** to disable it. Streamer mode also pauses the reader. Streamer mode changes the widget display only. The local roster connection continues.
 
 ## Laby permissions
 
 - `external_servers_access` and `external_servers_get` cover the local WebSocket exchange.
-- `file_system` covers the pairing key. Preferences use LabyMod's configuration system.
+- `file_system` covers the pairing key. Preferences use the Laby Client configuration system.
 
 The addon does not upload data to the author. Other software, including a screen recording or a livestream of Minecraft, may show the content of your HUD.

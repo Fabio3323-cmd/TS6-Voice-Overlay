@@ -115,7 +115,7 @@
       "count": "%s in channel",
       "alias": "Member %s",
       "self": "Me",
-      "pairing": "Shows channel members and voice status in the LabyMod HUD.",
+      "pairing": "Shows channel members and voice status in the Laby Client HUD.",
       "invalid": "Invalid Remote Apps port"
     }
   }

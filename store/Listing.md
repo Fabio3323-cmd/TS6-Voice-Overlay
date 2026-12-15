@@ -38,7 +38,7 @@ Der Streamer-Modus ersetzt Namen im Widget durch „Ich“ und nummerierte Perso
 
 1. Aktiviere in der TeamSpeak-6-Desktop-App **Remote Apps**. Lass TeamSpeak und Minecraft auf demselben Rechner laufen.
 2. Aktiviere das Addon und bestätige in TeamSpeak die Anfrage von **TS6 Voice Overlay**.
-3. Betritt einen Sprachchannel und füge das Widget im LabyMod-Widget-Editor hinzu.
+3. Betritt einen Sprachchannel und füge das Widget im Widget-Editor des Laby Client hinzu.
 
 Die Verbindung läuft lokal über Port 5899 oder deinen eingestellten Port. Du brauchst kein Server-Plugin. Das Addon speichert den Kopplungsschlüssel lokal und hat keinen Zugriff auf dein Mikrofon.
 
@@ -84,7 +84,7 @@ Streamer mode replaces names in this widget with “Me” and numbered aliases. 
 
 1. Enable **Remote Apps** in the TeamSpeak 6 desktop client. Run TeamSpeak and Minecraft on the same computer.
 2. Enable the addon and approve the **TS6 Voice Overlay** request in TeamSpeak.
-3. Join a voice channel and add the widget in the LabyMod widget editor.
+3. Join a voice channel and add the widget in the Laby Client widget editor.
 
 The addon connects locally on port 5899 by default. It stores a pairing key on your computer and does not access your microphone. No server plugin is required.
 

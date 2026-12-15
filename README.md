@@ -1,6 +1,6 @@
 # TS6 Voice Overlay
 
-[LabyMod 4](https://dev.labymod.net/pages/addon/) · TeamSpeak 6 · Version 1.0.0 · Fabio3323
+[Laby Client](https://dev.labymod.net/pages/addon/) · TeamSpeak 6 · Version 1.0.0 · Fabio3323
 
 See who is speaking in your TeamSpeak channel while playing Minecraft. The widget shows a green speaker ring, individual microphone, sound, local mute, away and recording indicators, plus optional channel and member counts.
 
@@ -11,9 +11,9 @@ See who is speaking in your TeamSpeak channel while playing Minecraft. The widge
 ## Quick start
 
 1. Enable **Remote Apps** in the TeamSpeak 6 desktop client. The default local port is `5899`.
-2. Install the release JAR in the LabyMod 4 addons folder. Remove any older test build of TS6 Voice Panel from that folder first. Both names use the same widget ID and settings. Restart the client.
+2. Install the release JAR in the Laby Client addons folder. Remove any older test build of TS6 Voice Panel from that folder first. Both names use the same widget ID and settings. Restart the client.
 3. Accept the **TS6 Voice Overlay** pairing request in TeamSpeak.
-4. Join a voice channel. Add **TS6 Voice Overlay** in the LabyMod widget editor and drag it into position.
+4. Join a voice channel. Add **TS6 Voice Overlay** in the Laby Client widget editor and drag it into position.
 
 On Windows the addons folder is `%APPDATA%\.minecraft\labymod-neo\addons`. The overlay uses the local desktop client and needs no server plugin. An independent community project by Fabio3323.
 
@@ -23,7 +23,7 @@ On Windows the addons folder is `%APPDATA%\.minecraft\labymod-neo\addons`. The o
 - **Panel background** groups everyone on one surface. Set the opacity and compact spacing in the addon settings.
 - **Speakers first** prioritizes voices. If the member limit is reached, active speakers take priority even with the switch off.
 - **Streamer mode** hides the channel title and ranks, pauses the Windows label reader and uses numbered aliases. The optional count includes hidden members. It only changes this HUD.
-- **Ranks** on Windows are opt-in for new installations. Open the desired channel in TeamSpeak so its tree labels are available. If Windows cannot verify the TeamSpeak process or read its tree, optional custom labels can still be used. The first-server option limits custom labels to the first identifiable active server of the local connection. Reconnecting can change this server.
+- **Ranks** on Windows are opt-in for new installations. Open the desired channel in TeamSpeak so its tree labels are available. The reader uses server and channel group IDs from Remote Apps to invalidate stale labels. If Windows cannot verify the TeamSpeak process or read its tree, optional custom labels can still be used. The first-server option limits custom labels to the first identifiable active server of the local connection. Reconnecting can change this server.
 
 ## Connection help
 

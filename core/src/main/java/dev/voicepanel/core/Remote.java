@@ -190,6 +190,7 @@ final class Remote {
                 }
                 if (type.equals("talkStatusChanged")
                     || type.equals("clientMoved")
+                    || type.equals("clientChannelGroupChanged")
                     || type.equals("clientPropertiesUpdated")
                     || type.equals("clientSelfPropertyUpdated")) {
                   if (recent.size() == 128) recent.removeFirst();

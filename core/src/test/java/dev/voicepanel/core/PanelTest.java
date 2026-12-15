@@ -156,6 +156,53 @@ class PanelTest {
   }
 
   @Test
+  void selfGroupChangesReplaceMembershipAndIgnoreDuplicates() {
+    Roster r = connected();
+    r.event("clientSelfPropertyUpdated", json("{'flag':'serverGroups','newValue':'7,8,7'}"));
+    assertEquals(List.of("7", "8"), r.snapshot().people().getFirst().groups());
+    r.event("clientSelfPropertyUpdated", json("{'flag':'serverGroups','newValue':[]}"));
+    assertTrue(r.snapshot().people().getFirst().groups().isEmpty());
+  }
+
+  @Test
+  void hiddenRankExpiresEvenIfOtherMembersAreVisible() {
+    var c = connected().snapshot();
+    var cache = new RankReader.Cache();
+    cache.update(c, Map.of("Alex", "Mod", "Sam", "Dev"), 0);
+    cache.update(c, Map.of("Alex", "Mod"), 45_000_000_000L);
+    assertEquals("Dev", cache.lookup(c, c.people().get(1)));
+    cache.update(c, Map.of("Alex", "Mod"), 91_000_000_000L);
+    assertNull(cache.lookup(c, c.people().get(1)));
+    assertEquals("Mod", cache.lookup(c, c.people().getFirst()));
+  }
+
+  @Test
+  void rankCannotCrossChannelGroupOrSameNamedChannels() {
+    Roster r = connected();
+    var c = r.snapshot();
+    var cache = new RankReader.Cache();
+    cache.update(c, Map.of("Sam", "Dev"), 0);
+    var other = new Roster.Channel(c.name(), c.people(), c.home(), c.server(), "99");
+    assertNull(cache.lookup(other, c.people().get(1)));
+    r.event("clientChannelGroupChanged", json("{'clientId':2,'channelId':9,'channelGroupId':6}"));
+    assertEquals(c, r.snapshot());
+    r.event("clientChannelGroupChanged", json("{'clientId':2,'channelId':2,'channelGroupId':6}"));
+    var changed = r.snapshot();
+    assertEquals("6", changed.people().get(1).channelGroup());
+    assertNull(cache.lookup(changed, changed.people().get(1)));
+  }
+
+  @Test
+  void ambiguousNamesCannotReceiveAnotherMembersRank() {
+    Roster r = connected();
+    r.event("clientPropertiesUpdated", json("{'clientId':3,'properties':{'nickname':'Sam'}}"));
+    var c = r.snapshot();
+    var cache = new RankReader.Cache();
+    cache.update(c, Map.of("Sam", "Mod"), 0);
+    for (Person p : c.people()) assertNull(cache.lookup(c, p));
+  }
+
+  @Test
   void updateChannelAndGroupFormats() {
     Roster r = connected();
     r.event("channelPropertiesUpdated", json("{'channelId':2,'properties':{'name':'Lab'}}"));

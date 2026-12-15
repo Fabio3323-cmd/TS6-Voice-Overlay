@@ -22,11 +22,12 @@ public final class VoiceWidget extends SimpleHudWidget<HudWidgetConfig> {
       new Channel(
           "TeamSpeak 6",
           List.of(
-              new Person("Alex", true, false, false, false, false, false, false, List.of(), 1),
-              new Person("Luna", false, true, false, false, false, false, false, List.of(), 2),
-              new Person("Noah", false, false, true, false, false, false, false, List.of(), 3),
-              new Person("Mika", false, false, false, true, true, false, false, List.of(), 4)),
+              new Person("Alex", true, false, false, false, false, false, false, List.of(), "", 1),
+              new Person("Luna", false, true, false, false, false, false, false, List.of(), "", 2),
+              new Person("Noah", false, false, true, false, false, false, false, List.of(), "", 3),
+              new Person("Mika", false, false, false, true, true, false, false, List.of(), "", 4)),
           true,
+          "",
           "");
   private final VoiceAddon addon;
   private final Icon profile, mic, sound, local, away, rec, channel;

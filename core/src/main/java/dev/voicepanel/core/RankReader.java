@@ -5,10 +5,11 @@ import static dev.voicepanel.core.Roster.*;
 import java.util.*;
 
 final class RankReader {
-  private record Key(String server, String channel, String name, List<String> groups) {}
+  private record Key(String server, String channelId, int alias, String name,
+                     List<String> groups, String channelGroup) {}
 
   private volatile Map<Key, String> labels = Map.of();
-  private volatile long lastSuccess;
+  private static final long MAX_AGE = 90_000_000_000L;
 
   Object revision() {
     return labels;
@@ -39,8 +40,37 @@ final class RankReader {
     if (!ranks.isEmpty()) badges.put(nick, String.join(" / ", ranks));
   }
 
-  private Key key(Channel c, Person p) {
-    return new Key(c.server(), c.name(), p.name(), p.groups());
+  private static Key key(Channel c, Person p) {
+    return new Key(c.server(), c.id(), p.alias(), p.name(), p.groups(), p.channelGroup());
+  }
+
+  // A visible row must not extend the lifetime of unrelated, hidden rows.
+  static final class Cache {
+    private final Map<Key, Long> lastSeen = new HashMap<>();
+    private Map<Key, String> values = Map.of();
+
+    void update(Channel c, Map<String, String> found, long now) {
+      Map<Key, String> next = new HashMap<>();
+      Set<String> names = new HashSet<>(), ambiguous = new HashSet<>();
+      for (Person p : c.people()) if (!names.add(p.name())) ambiguous.add(p.name());
+      for (Person p : c.people()) {
+        if (ambiguous.contains(p.name())) continue;
+        Key k = key(c, p);
+        String label = found.get(p.name());
+        if (label != null) {
+          lastSeen.put(k, now);
+          next.put(k, label);
+        } else if (values.containsKey(k) && now - lastSeen.get(k) < MAX_AGE) {
+          next.put(k, values.get(k));
+        }
+      }
+      lastSeen.keySet().retainAll(next.keySet());
+      if (!next.equals(values)) values = Map.copyOf(next);
+    }
+
+    String lookup(Channel c, Person p) {
+      return values.get(key(c, p));
+    }
   }
 
   String lookup(Channel c, Person p) {
@@ -71,30 +101,19 @@ final class RankReader {
 
   private void run() {
     Thread me = Thread.currentThread();
+    Cache cache = new Cache();
     try (TsAccessibility reader = new TsAccessibility()) {
       while (worker == me && System.nanoTime() - lastFrame < 7_000_000_000L) {
+        Channel c = wanted;
+        Map<String, String> found = Map.of();
         try {
-          Channel c = wanted;
-          Map<String, String> found = reader.read(c);
-          if (!found.isEmpty() && worker == me) {
-            Map<Key, String> next = new HashMap<>();
-            for (Person p : c.people()) {
-              Key k = key(c, p);
-              String label = found.getOrDefault(p.name(), labels.get(k));
-              if (label != null) next.put(k, label);
-            }
-            synchronized (this) {
-              if (worker == me) {
-                lastSuccess = System.nanoTime();
-                if (!next.equals(labels)) labels = Map.copyOf(next);
-              }
-            }
-          }
+          found = reader.read(c);
         } catch (RuntimeException transientFailure) {
           /* Window closing or tree rebuilding. */
         }
+        cache.update(c, found, System.nanoTime());
         synchronized (this) {
-          if (worker == me && System.nanoTime() - lastSuccess > 90_000_000_000L) labels = Map.of();
+          if (worker == me) labels = cache.values;
         }
         Thread.sleep(2500);
       }

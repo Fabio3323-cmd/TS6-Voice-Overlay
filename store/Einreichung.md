@@ -24,7 +24,7 @@ Siehe [Prüfbericht](Richtliniencheck.md) für Nachweise und offene Punkte.
 
 ## 1. Mit dem normalen Client testen
 
-Den [Produktionstest](https://dev.labymod.net/pages/addon/publishing/testing/) vor dem Einreichen mit der neuen Version durchführen. LabyMod schließen und von TS6 Voice Overlay nur die neue Release-JAR in `%APPDATA%\.minecraft\labymod-neo\addons` belassen. Andere Addons unverändert lassen. Auch Testversionen mit dem Namen TS6 Voice Panel vorher aus diesem Ordner nehmen. Die alte TS6-Version außerhalb des Addon-Ordners aufheben. Im normalen Launcher starten und die folgenden Punkte prüfen.
+Den [Produktionstest](https://dev.labymod.net/pages/addon/publishing/testing/) vor dem Einreichen mit der neuen Version durchführen. Den Laby Client schließen und von TS6 Voice Overlay nur die neue Release-JAR in `%APPDATA%\.minecraft\labymod-neo\addons` belassen. Andere Addons unverändert lassen. Auch Testversionen mit dem Namen TS6 Voice Panel vorher aus diesem Ordner nehmen. Die alte TS6-Version außerhalb des Addon-Ordners aufheben. Im normalen Launcher starten und die folgenden Punkte prüfen.
 
 - [ ] In der Addon-Liste steht Version 1.0.0. Das Widget lässt sich bewegen und skalieren.
 - [ ] Remote Apps verbindet sich. Channelwechsel, zwei gleichzeitige Sprecher, Mikrofon aus, Ton aus und AFK verändern die passenden Zeilen.

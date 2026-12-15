@@ -14,7 +14,7 @@
 
 ## Prüfumfang
 
-- Lokaler Gradle-Build und `createReleaseJar` erfolgreich. 14 JUnit-Tests mit synthetischen Daten bestanden, darunter zwei neue Fälle für noch nicht geladene Server. Keine Aussage über die Leistung bei realen Sprachereignissen.
+- Lokaler Gradle-Build und `createReleaseJar` erfolgreich. 18 JUnit-Tests mit synthetischen Daten bestanden. Die Fälle decken auch Gruppenwechsel, gleichnamige Channels, mehrdeutige Namen und das Ablaufen einzelner Rangtexte ab. Keine Aussage über die Leistung bei realen Sprachereignissen.
 - Der Entwicklungsclient für Minecraft 1.21.11 hat vor der Umbenennung in einer separaten Testkopie das Addon initialisiert und die Ressourcen geladen. Es wurde keine echte Kopplung in dieser Testkopie durchgeführt. Die Kopie mit Beispieldaten ist weder Teil der Release-JAR noch des Quellpakets.
 - Der Build meldet Hinweise zu Gradle-Funktionen, nativem Zugriff der Build-Werkzeuge und Java-17-Annotationsprozessoren. Diese stellen keine fehlgeschlagenen Tests dar.
 - Die Release-Metadaten enthalten `file_system`, `external_servers_access` und `external_servers_get`. Die Gründe stehen in [PRIVACY.md](../PRIVACY.md).
