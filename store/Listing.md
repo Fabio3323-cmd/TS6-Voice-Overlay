@@ -18,7 +18,7 @@ Wer spricht gerade im TeamSpeak? Sieh Namen, Ränge und Status direkt in Minecra
 
 - Erkenne an den Symbolen, wer sein Mikrofon oder seinen Ton ausgeschaltet hat, lokal stummgeschaltet oder abwesend ist. Eine von TeamSpeak gemeldete Aufnahme hat ein eigenes Symbol.
 - Blende Channelname und Teilnehmerzahl unabhängig voneinander ein. Die Zahl zählt auch ausgeblendete Personen mit.
-- Unter Windows kannst du sichtbare Ränge aus dem TeamSpeak-Channelbaum übernehmen. Dafür musst du keine IDs eintragen. Das Auslesen ist bei einer Neuinstallation ausgeschaltet und hängt von der TeamSpeak-Ansicht ab.
+- Das Widget übernimmt sichtbare Rangnamen beim Beitritt zum TS-Server. Falls du schon verbunden bist, verbinde dich nach der Kopplung einmal neu. Mit „Rangnamen lokal merken“ kannst du die Namen bis zu sieben Tage wiederverwenden. Unter Windows ist ein zusätzlicher Fensterabgleich möglich.
 
 **So viel Platz, wie du brauchst**
 
@@ -30,7 +30,7 @@ Im großen Channel kannst du Sprecher nach oben holen oder nur die zeigen, die g
 
 **Für deinen Stream**
 
-Der Streamer-Modus ersetzt Namen im Widget durch „Ich“ und nummerierte Personen. Channelname und Ränge verschwinden. Das Auslesen der Ränge pausiert. Andere Anzeigen wie der Minecraft-Chat bleiben unverändert.
+Der Streamer-Modus ersetzt Namen im Widget durch „Ich“ und nummerierte Personen. Channelname und Ränge verschwinden. Der optionale Windows-Fensterabgleich pausiert. Andere Anzeigen wie der Minecraft-Chat bleiben unverändert.
 
 ![Streamer-Modus](de_de/03-streamer.png)
 
@@ -46,7 +46,7 @@ Unabhängiges Community-Addon von Fabio3323.
 
 ### Versionshinweise 1.0.0
 
-Erste öffentliche Version mit Sprecheranzeige, Statussymbolen, optionalen Rängen unter Windows und Streamer-Modus. Wähle zwischen einem gemeinsamen Panel und frei schwebenden Namen.
+Erste öffentliche Version mit Sprecheranzeige, Statussymbolen, automatischer Rangzuordnung und Streamer-Modus. Wähle zwischen einem gemeinsamen Panel und frei schwebenden Namen.
 
 ## English
 
@@ -64,7 +64,7 @@ See who’s talking in TeamSpeak 6 while you play Minecraft. Show names, ranks a
 
 - Spot muted microphones, disabled sound, local mutes and away status. A separate icon appears when TeamSpeak reports recording activity.
 - Toggle the channel name and member count independently. The total includes hidden members.
-- On Windows, opt in to show visible rank labels from the TeamSpeak channel tree without entering IDs. This is off on new installs and depends on which labels TeamSpeak displays.
+- The widget reads visible rank names when you join a TeamSpeak server. If already connected, reconnect once after pairing. Turn on “Remember ranks locally” to reuse the names for up to seven days. Windows users can also enable the window reader.
 
 **Make room for the game**
 
@@ -92,4 +92,4 @@ An independent community addon by Fabio3323.
 
 ### Release notes 1.0.0
 
-First public release with speaker highlighting, status icons, optional rank labels on Windows and streamer mode. Choose a shared panel or floating names.
+First public release with speaker highlighting, status icons, automatic rank labels and streamer mode. Choose a shared panel or floating names.

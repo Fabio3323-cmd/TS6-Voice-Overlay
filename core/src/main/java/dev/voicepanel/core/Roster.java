@@ -20,13 +20,29 @@ final class Roster {
       String channelGroup,
       int alias) {}
 
-  record Channel(String name, List<Person> people, boolean home, String server, String id) {
+  record Channel(
+      String name,
+      List<Person> people,
+      boolean home,
+      String server,
+      String id,
+      GroupDirectory directory,
+      String defaultServer,
+      String defaultChannel) {
+    Channel(String name, List<Person> people, boolean home, String server, String id) {
+      this(name, people, home, server, id, GroupDirectory.EMPTY, "", "");
+    }
+
+    String rank(Person p, long now) {
+      return directory.badge(p, defaultServer, defaultChannel, now);
+    }
+
     static final Channel EMPTY = new Channel("", List.of(), false, "", "");
   }
 
   private static final Pattern UNSAFE = Pattern.compile("§.|[\\p{Cc}\\p{Cf}§]");
 
-  private static String label(String s) {
+  static String label(String s) {
     String clean = UNSAFE.matcher(s).replaceAll("").strip();
     return clean.substring(
         0, clean.offsetByCodePoints(0, Math.min(80, clean.codePointCount(0, clean.length()))));
@@ -107,6 +123,8 @@ final class Roster {
     String self = "";
     int nextAlias = 1;
     String identity = "";
+    String defaultServer = "", defaultChannel = "";
+    GroupDirectory directory = GroupDirectory.EMPTY;
     final Map<String, Client> clients = new LinkedHashMap<>();
     final Map<String, String> names = new HashMap<>();
 
@@ -129,8 +147,11 @@ final class Roster {
     }
 
     void info(JsonObject data) {
-      String uid = str(obj(data, "properties"), "uniqueIdentifier");
+      JsonObject props = obj(data, "properties");
+      String uid = str(props, "uniqueIdentifier");
       if (!uid.isEmpty()) identity = uid;
+      if (props.has("defaultServerGroup")) defaultServer = str(props, "defaultServerGroup");
+      if (props.has("defaultChannelGroup")) defaultChannel = str(props, "defaultChannelGroup");
       if (valid(str(data, "clientId"))) self = str(data, "clientId");
       JsonObject info = data.has("channelInfos") ? obj(data, "channelInfos") : data;
       channels(info.get("rootChannels"));
@@ -153,6 +174,35 @@ final class Roster {
   }
 
   private final Map<String, Server> servers = new LinkedHashMap<>();
+  private final Map<String, GroupDirectory> pending = new HashMap<>();
+  private GroupCache cache;
+
+  boolean useCache(GroupCache next) {
+    if (cache == next) return false;
+    cache = next;
+    if (cache != null) cache.prune(System.currentTimeMillis());
+    for (Server s : servers.values()) {
+      s.directory = s.directory.liveOnly();
+      attach(s);
+    }
+    return true;
+  }
+
+  private void attach(Server s) {
+    if (cache == null || s.identity.isBlank()) return;
+    s.directory = s.directory.withCache(cache.load(s.identity, System.currentTimeMillis()));
+    cache.save(s.identity, s.directory);
+  }
+
+  private void info(String id, Server s, JsonObject data) {
+    String old = s.identity;
+    s.info(data);
+    if (!old.isEmpty() && !old.equals(s.identity)) s.directory = GroupDirectory.EMPTY;
+    GroupDirectory waiting = pending.remove(id);
+    if (waiting != null) s.directory = waiting.withCache(s.directory);
+    if (!old.equals(s.identity) || waiting != null) attach(s);
+  }
+
   private String active = "";
   private String firstServer = "";
 
@@ -177,13 +227,27 @@ final class Roster {
         Server s = server(id);
         s.info(data);
         Server before = previous.get(id);
-        if (before != null && s.identity.equals(before.identity)) {
+        if (before != null && !s.identity.isEmpty() && s.identity.equals(before.identity)) {
+          s.directory = before.directory;
           s.nextAlias = before.nextAlias;
           for (var entry : s.clients.entrySet()) {
             Client old = before.clients.get(entry.getKey());
             if (old != null) entry.getValue().alias = old.alias;
           }
+        } else {
+          // On a live join, status 4 only supplies the client ID. groupInfo
+          // comes first, before a fresh snapshot can identify the server.
+          if (before != null
+              && before.identity.isBlank()
+              && valid(before.self)
+              && before.self.equals(s.self)) {
+            s.directory = before.directory.liveOnly();
+          } else {
+            s.directory = pending.getOrDefault(id, GroupDirectory.EMPTY);
+          }
+          attach(s);
         }
+        pending.remove(id);
         if (s.ready() && s.clients.get(s.self).input) withInput = id;
       }
       String selected = str(p, "activeConnectionId");
@@ -199,16 +263,38 @@ final class Roster {
     if (id.isEmpty()) id = str(p, "activeConnectionId");
     if (id.isEmpty() && servers.size() == 1) id = servers.keySet().iterator().next();
     if (id.isEmpty()) return false;
+    if ("groupInfo".equals(type)) {
+      Server target = servers.get(id);
+      long now = System.currentTimeMillis();
+      if (target == null) {
+        // A server can send both lists before the connection-ready event.
+        if (pending.size() < 16 || pending.containsKey(id)) {
+          GroupDirectory previous = pending.getOrDefault(id, GroupDirectory.EMPTY);
+          GroupDirectory updated = previous.update(p, now);
+          if (previous != updated) pending.put(id, updated);
+        }
+      } else {
+        GroupDirectory updated = target.directory.update(p, now);
+        if (updated != target.directory) {
+          target.directory = updated;
+          if (cache != null) cache.save(target.identity, updated);
+        }
+      }
+      return false;
+    }
     if ("connectStatusChanged".equals(type)) {
       switch (str(p, "status")) {
         case "0" -> {
           servers.remove(id);
+          pending.remove(id);
           if (id.equals(active)) active = "";
         }
         case "4" -> {
           Server s = server(id);
-          s.info(obj(p, "info"));
-          return !s.ready() || s.identity.isEmpty();
+          info(id, s, obj(p, "info"));
+          // A ready connection can still contain only our own client. The
+          // rest of the subscribed channel may arrive after this notification.
+          return true;
         }
       }
       return false;
@@ -223,8 +309,11 @@ final class Roster {
     if (s == null) return false;
     String who = str(p, "clientId");
     switch (type) {
-      case "channels" -> s.info(obj(p, "info"));
-      case "serverPropertiesUpdated" -> s.info(p);
+      case "channels" -> info(id, s, obj(p, "info"));
+      case "channelsSubscribed", "channelsUnsubscribed" -> {
+        return true;
+      }
+      case "serverPropertiesUpdated" -> info(id, s, p);
       case "channelDeleted" -> s.names.remove(str(p, "channelId"));
       case "channelCreated", "channelPropertiesUpdated", "channelEdited" ->
           s.channel(str(p, "channelId"), p);
@@ -325,6 +414,9 @@ final class Roster {
         List.copyOf(list),
         !firstServer.isBlank() && firstServer.equals(s.identity),
         s.identity,
-        channel);
+        channel,
+        s.directory,
+        s.defaultServer,
+        s.defaultChannel);
   }
 }

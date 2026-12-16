@@ -23,6 +23,7 @@ public final class VoiceAddon extends LabyAddon<VoiceConfig> {
   @Override
   protected void enable() {
     registerSettingCategory();
+    configuration().rememberGroups.addChangeListener(this::updateCache);
     labyAPI().hudWidgetRegistry().register(new VoiceWidget(this));
     registerListener(new Shutdown(this));
     if (configuration().enabled().get()) onActivated();
@@ -43,7 +44,12 @@ public final class VoiceAddon extends LabyAddon<VoiceConfig> {
             port,
             base.resolve("TS6VoicePanel").resolve("remote-" + port + ".key"),
             I18n.translate("tsvoice.hud.pairing"));
+    updateCache();
     remote.start();
+  }
+
+  private void updateCache() {
+    if (remote != null) remote.remember(configuration().rememberGroups.get());
   }
 
   @Override

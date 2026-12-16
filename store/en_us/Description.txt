@@ -4,7 +4,7 @@
 
 - Spot muted microphones, disabled sound, local mutes and away status. A separate icon appears when TeamSpeak reports recording activity.
 - Toggle the channel name and member count independently. The total includes hidden members.
-- On Windows, opt in to show visible rank labels from the TeamSpeak channel tree without entering IDs. This is off on new installs and depends on which labels TeamSpeak displays.
+- The widget reads visible rank names when you join a TeamSpeak server. If already connected, reconnect once after pairing. Turn on “Remember ranks locally” to reuse the names for up to seven days. Windows users can also enable the window reader.
 
 **Make room for the game**
 

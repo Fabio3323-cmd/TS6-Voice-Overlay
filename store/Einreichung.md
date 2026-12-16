@@ -31,7 +31,8 @@ Den [Produktionstest](https://dev.labymod.net/pages/addon/publishing/testing/) v
 - [ ] Beide Layouts mit Deckkraft 0 und 100 testen. Der Hintergrund bleibt beim Verschieben am Widget. Der Channelname und der Zähler lassen sich unabhängig schalten.
 - [ ] Bei einem Teilnehmerlimit von eins wird ein aktiver Sprecher bevorzugt. Die Restzahl stimmt. Allein im Channel und bei Stille funktionieren die Filter.
 - [ ] Der Streamer-Modus zeigt keine echten Namen, Ränge oder Channelnamen. Auch die Editor-Vorschau prüfen.
-- [ ] Auf Windows die Ränge mit offenem und minimiertem TeamSpeak testen. Fehlende Rangtexte dürfen die Sprachliste nicht unterbrechen.
+- [ ] „Ränge anzeigen“ und „Rangnamen lokal merken“ einschalten. Bei deaktiviertem Fensterabgleich nach der Kopplung erneut dem TS-Server beitreten. Sichtbare Ränge und Teilnehmerzahl prüfen. Beim nächsten Start mit bereits verbundenem TeamSpeak sollten die gespeicherten Rangnamen wieder erscheinen.
+- [ ] Auf Windows optional den Fensterabgleich mit offenem und minimiertem TeamSpeak testen. Fehlende Rangtexte dürfen die Sprachliste nicht unterbrechen.
 - [ ] TeamSpeak schließen und wieder öffnen. Danach das Addon deaktivieren, erneut aktivieren und die Einstellungen nach einem Neustart kontrollieren.
 - [ ] Bei einer Veröffentlichung kontrollieren, dass die Vorschaubilder und der Text in der passenden Sprache erscheinen.
 
@@ -47,4 +48,4 @@ Im [Laby Developer Portal](https://laby.net/organizations) mit dem gewünschten 
 
 ### Reviewer note
 
-The two network permissions cover a local TeamSpeak Remote Apps WebSocket restricted to IPv4 loopback. File access is for a port-specific pairing key stored outside shared profiles. The optional Windows rank reader uses JNA and read-only Windows UI Automation for visible TeamSpeak channel labels. It does not take screenshots, change focus or simulate input. New users opt in. Streamer mode pauses the reader. See PRIVACY.md and TsAccessibility.java for details.
+The two network permissions cover a local TeamSpeak Remote Apps WebSocket restricted to IPv4 loopback. File access covers the local pairing key and an optional cache of visible group names and IDs per server outside shared profiles. The addon briefly opens another loopback connection to refresh the roster after a reconnect or channel change. The optional Windows rank reader uses JNA and read-only Windows UI Automation for visible TeamSpeak channel labels. It does not take screenshots, change focus or simulate input. New users opt in. Streamer mode pauses the reader. See PRIVACY.md and TsAccessibility.java for details.

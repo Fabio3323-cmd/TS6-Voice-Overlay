@@ -79,10 +79,19 @@
         "description": "Ersetzt Namen durch Nummern. Verbirgt Channel und Ränge und pausiert das Auslesen des TeamSpeak-Fensters."
       },
       "showGroups": {
-        "name": "Ränge anzeigen"
+        "name": "Ränge anzeigen",
+        "description": "Übernimmt Gruppenlisten direkt von TeamSpeak. Bei fehlenden Namen mit laufendem Addon neu mit dem TS-Server verbinden."
+      },
+      "rememberGroups": {
+        "name": "Rangnamen lokal merken",
+        "description": "Speichert API-Gruppennamen und IDs pro Server für bis zu 7 Tage zur Wiederverwendung. Keine Spielernamen. Ausschalten stoppt die Nutzung."
+      },
+      "rankSource": {
+        "name": "Rangdiagnose anzeigen",
+        "description": "API und Cache zählen sichtbare Rangnamen dieses Servers. E zählt Gruppenlisten aller Server seit der Verbindung. Win zeigt den Fensterabgleich an."
       },
       "autoGroups": {
-        "name": "Ränge aus TeamSpeak lesen (Windows)",
+        "name": "Fehlende Ränge im TS-Fenster lesen (Windows)",
         "description": "Liest lokal die sichtbaren Rangtexte im Channelbaum über Windows-Barrierefreiheit. Öffne bei fehlenden Rängen einmal deinen Channel."
       },
       "groupMap": {

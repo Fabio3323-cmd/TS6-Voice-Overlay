@@ -4,7 +4,7 @@
 
 - Erkenne an den Symbolen, wer sein Mikrofon oder seinen Ton ausgeschaltet hat, lokal stummgeschaltet oder abwesend ist. Eine von TeamSpeak gemeldete Aufnahme hat ein eigenes Symbol.
 - Blende Channelname und Teilnehmerzahl unabhängig voneinander ein. Die Zahl zählt auch ausgeblendete Personen mit.
-- Unter Windows kannst du sichtbare Ränge aus dem TeamSpeak-Channelbaum übernehmen. Dafür musst du keine IDs eintragen. Das Auslesen ist bei einer Neuinstallation ausgeschaltet und hängt von der TeamSpeak-Ansicht ab.
+- Das Widget übernimmt sichtbare Rangnamen beim Beitritt zum TS-Server. Falls du schon verbunden bist, verbinde dich nach der Kopplung einmal neu. Mit „Rangnamen lokal merken“ kannst du die Namen bis zu sieben Tage wiederverwenden. Unter Windows ist ein zusätzlicher Fensterabgleich möglich.
 
 **So viel Platz, wie du brauchst**
 
@@ -14,7 +14,7 @@ Im großen Channel kannst du Sprecher nach oben holen oder nur die zeigen, die g
 
 **Für deinen Stream**
 
-Der Streamer-Modus ersetzt Namen im Widget durch „Ich“ und nummerierte Personen. Channelname und Ränge verschwinden. Das Auslesen der Ränge pausiert. Andere Anzeigen wie der Minecraft-Chat bleiben unverändert.
+Der Streamer-Modus ersetzt Namen im Widget durch „Ich“ und nummerierte Personen. Channelname und Ränge verschwinden. Der optionale Windows-Fensterabgleich pausiert. Andere Anzeigen wie der Minecraft-Chat bleiben unverändert.
 
 **In drei Schritten starten**
 

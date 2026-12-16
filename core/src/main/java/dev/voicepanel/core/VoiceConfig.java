@@ -43,6 +43,8 @@ public final class VoiceConfig extends AddonConfig {
   final ConfigProperty<Boolean> streamer = new ConfigProperty<>(false);
 
   @SwitchSetting final ConfigProperty<Boolean> showGroups = new ConfigProperty<>(true);
+  @SwitchSetting final ConfigProperty<Boolean> rememberGroups = new ConfigProperty<>(false);
+  @SwitchSetting final ConfigProperty<Boolean> rankSource = new ConfigProperty<>(false);
   @SwitchSetting final ConfigProperty<Boolean> autoGroups = new ConfigProperty<>(false);
 
   @TextFieldSetting(maxLength = 256)
@@ -63,10 +65,29 @@ public final class VoiceConfig extends AddonConfig {
   void onChange(Runnable invalidate) {
     for (ConfigProperty<?> property :
         new ConfigProperty<?>[] {
-          enabled, showChannel, showCount, compact, panelBackground, nameBackground,
-          opacity, showSelf, speakersOnly, speakersFirst, hideAway, hideAlone,
-          hideOffline, limit, streamer, showGroups, autoGroups, groupMap,
-          homeOnly, showIds, port
+          enabled,
+          showChannel,
+          showCount,
+          compact,
+          panelBackground,
+          nameBackground,
+          opacity,
+          showSelf,
+          speakersOnly,
+          speakersFirst,
+          hideAway,
+          hideAlone,
+          hideOffline,
+          limit,
+          streamer,
+          showGroups,
+          rememberGroups,
+          rankSource,
+          autoGroups,
+          groupMap,
+          homeOnly,
+          showIds,
+          port
         }) property.addChangeListener(invalidate);
   }
 }

@@ -23,7 +23,9 @@ On Windows the addons folder is `%APPDATA%\.minecraft\labymod-neo\addons`. The o
 - **Panel background** groups everyone on one surface. Set the opacity and compact spacing in the addon settings.
 - **Speakers first** prioritizes voices. If the member limit is reached, active speakers take priority even with the switch off.
 - **Streamer mode** hides the channel title and ranks, pauses the Windows label reader and uses numbered aliases. The optional count includes hidden members. It only changes this HUD.
-- **Ranks** on Windows are opt-in for new installations. Open the desired channel in TeamSpeak so its tree labels are available. The reader uses server and channel group IDs from Remote Apps to invalidate stale labels. If Windows cannot verify the TeamSpeak process or read its tree, optional custom labels can still be used. The first-server option limits custom labels to the first identifiable active server of the local connection. Reconnecting can change this server.
+- **Show ranks** uses server and channel group lists when TeamSpeak sends `groupInfo`. Reconnect to the voice server after pairing if TeamSpeak has already loaded the groups. Delivery depends on the client. Default groups and groups without visible rank text are skipped. The optional **Remember ranks locally** setting reuses received lists for up to seven days per server. See [data and permissions](PRIVACY.md).
+- **Show rank diagnostics** reports live and cached group name counts for the active server. E counts incoming group events across the whole Remote Apps connection. Win indicates that the optional Windows reader has matched the channel tree.
+- **Read missing ranks from the TS window (Windows)** is an optional fallback for visible labels. Open the channel tree in TeamSpeak. Custom labels are also available. The first-server option limits custom labels to the first identifiable active server of the local connection. Reconnecting can change this server.
 
 ## Connection help
 

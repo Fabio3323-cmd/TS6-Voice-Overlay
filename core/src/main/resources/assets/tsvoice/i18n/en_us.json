@@ -79,10 +79,19 @@
         "description": "Use numbered aliases, hide channel and ranks, and pause reading the TeamSpeak window."
       },
       "showGroups": {
-        "name": "Show ranks"
+        "name": "Show ranks",
+        "description": "Use group lists from TeamSpeak. If names are missing, reconnect to the TS server with the addon running."
+      },
+      "rememberGroups": {
+        "name": "Remember ranks locally",
+        "description": "Reuse API group names and IDs per server for up to 7 days. No player names. Switch off to stop using this cache."
+      },
+      "rankSource": {
+        "name": "Show rank diagnostics",
+        "description": "API and Cache count visible rank names on this server. E counts group events across all servers since connecting. Win indicates a match in the TS window."
       },
       "autoGroups": {
-        "name": "Read ranks from TeamSpeak (Windows)",
+        "name": "Read missing ranks from the TS window (Windows)",
         "description": "Uses Windows accessibility to read visible rank labels in the channel tree locally. Open your TeamSpeak channel if labels are missing."
       },
       "groupMap": {

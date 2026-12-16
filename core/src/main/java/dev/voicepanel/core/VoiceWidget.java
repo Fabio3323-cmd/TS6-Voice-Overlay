@@ -38,6 +38,7 @@ public final class VoiceWidget extends SimpleHudWidget<HudWidgetConfig> {
   private String language;
   private boolean wasEditor;
   private long checkedAt;
+  private long nextCacheCheck;
   private static final RoundedData TILE = RoundedData.builder().setRadius(4).build();
   private static final RoundedData BACK = RoundedData.builder().setRadius(5).build();
   private static final RoundedData RING = RoundedData.builder().setRadius(9.5f).build();
@@ -127,15 +128,15 @@ public final class VoiceWidget extends SimpleHudWidget<HudWidgetConfig> {
 
   private String rank(Channel ch, Person p, VoiceConfig config) {
     if (config.streamer.get() || !config.showGroups.get()) return "";
+    if (config.showIds.get()) return String.join(",", p.groups());
+    String api = ch.rank(p, System.currentTimeMillis());
+    if (!api.isEmpty()) return api;
     if (autoRanks(config) && ch != PREVIEW) {
       String label = addon.ranks().lookup(ch, p);
       if (label != null && !label.isBlank()) return label;
     }
     return groups.badge(
-        p.groups(),
-        config.groupMap.get(),
-        config.showIds.get(),
-        ch.home() || !config.homeOnly.get());
+        p.groups(), config.groupMap.get(), false, ch.home() || !config.homeOnly.get());
   }
 
   private Panel panel(Remote.View view, boolean editor, TextRenderer font) {
@@ -172,9 +173,24 @@ public final class VoiceWidget extends SimpleHudWidget<HudWidgetConfig> {
               : fit(font, title, WIDTH - 30 - font.getWidth(suffix)) + suffix;
     }
     String footer = result.more() > 0 ? tr("more", result.more()) : hint;
-    if (editor
+    if (c.rankSource.get()
+        && c.showGroups.get()
+        && !c.streamer.get()
+        && !c.showIds.get()
+        && ch != PREVIEW
+        && !ch.people().isEmpty()) {
+      long now = System.currentTimeMillis();
+      int live = ch.directory().count(true, now);
+      int cached = ch.directory().count(false, now);
+      String source = "API " + live + " · Cache " + cached + " · E " + view.groupEvents();
+      if (autoRanks(c) && addon.ranks().supported() && addon.ranks().available(ch))
+        source += " · Win";
+      footer = footer.isEmpty() ? source : source + "  " + footer;
+    } else if (editor
         && autoRanks(c)
         && addon.ranks().supported()
+        && ch.directory().count(true, System.currentTimeMillis()) == 0
+        && ch.directory().count(false, System.currentTimeMillis()) == 0
         && ch != PREVIEW
         && footer.isEmpty()
         && !ch.people().isEmpty()
@@ -216,11 +232,15 @@ public final class VoiceWidget extends SimpleHudWidget<HudWidgetConfig> {
     List<String> badges = new ArrayList<>();
     if (wrap) {
       String pending = group;
-      while (!pending.isBlank()) {
+      while (!pending.isBlank() && badges.size() < 5) {
         String line = font.trimTextToWidth(pending, available / .82f);
         if (line.isEmpty() || !pending.startsWith(line)) break;
         if (line.length() < pending.length() && line.lastIndexOf(" / ") > 0)
           line = line.substring(0, line.lastIndexOf(" / "));
+        if (badges.size() == 4 && pending.length() > line.length()) {
+          line = font.trimTextToWidth(line, available / .82f - font.getWidth("...")) + "...";
+          pending = line;
+        }
         badges.add(line);
         width = Math.max(width, font.getWidth(line) * .82f);
         pending = pending.substring(line.length()).stripLeading();
@@ -311,6 +331,10 @@ public final class VoiceWidget extends SimpleHudWidget<HudWidgetConfig> {
     TextRenderer font = net.labymod.api.Laby.references().textRenderer();
     Object face = font.getCurrentFont();
     long now = System.nanoTime();
+    if (config.rememberGroups.get() && now - nextCacheCheck >= 0) {
+      nextCacheCheck = now + 30_000_000_000L;
+      frame = null;
+    }
     if (frame == null || displayed != view || now - checkedAt > 500_000_000L) {
       checkedAt = now;
       String selected = labyAPI.internationalization().getSelectedLanguage();

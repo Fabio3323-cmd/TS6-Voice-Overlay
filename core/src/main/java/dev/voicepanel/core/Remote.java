@@ -24,12 +24,18 @@ final class Remote {
     INVALID
   }
 
-  record View(Status status, Channel channel) {}
+  record View(Status status, Channel channel, int groupEvents) {
+    View(Status status, Channel channel) {
+      this(status, channel, 0);
+    }
+  }
 
   static final View OFF = new View(Status.OFFLINE, Channel.EMPTY);
   private final Path keyFile;
   private final int port;
   private final String description;
+  private final GroupCache cache;
+  private volatile boolean remember;
   private volatile View current = OFF;
   private Thread worker;
 
@@ -38,7 +44,12 @@ final class Remote {
   Remote(int port, Path keyFile, String description) {
     this.port = port;
     this.keyFile = keyFile;
+    this.cache = new GroupCache(keyFile.resolveSibling("ranks-" + port));
     this.description = description;
+  }
+
+  void remember(boolean enabled) {
+    remember = enabled;
   }
 
   View view() {
@@ -118,6 +129,58 @@ final class Remote {
     ws.sendText(auth.toString(), true).get(4, TimeUnit.SECONDS);
   }
 
+  // TS6 sends the full connection list only on the first auth of a socket.
+  // Keep the event stream alive while a short, read-only connection obtains
+  // the roster. A failed refresh never revokes the existing pairing.
+  private final class SnapshotRequest implements AutoCloseable {
+    private final Inbox inbox = new Inbox();
+    private final CompletableFuture<WebSocket> opening;
+    private final long deadline = System.nanoTime() + 4_000_000_000L;
+    private boolean sent;
+
+    SnapshotRequest(HttpClient http, URI uri) {
+      opening =
+          http.newWebSocketBuilder().connectTimeout(Duration.ofSeconds(3)).buildAsync(uri, inbox);
+    }
+
+    JsonObject poll(String key) throws InterruptedException {
+      if (!sent && opening.isDone()) {
+        try {
+          authenticate(opening.join(), key);
+          sent = true;
+        } catch (InterruptedException stopped) {
+          throw stopped;
+        } catch (Exception failed) {
+          inbox.closed = true;
+        }
+      }
+      String raw;
+      while ((raw = inbox.messages.poll()) != null) {
+        try {
+          JsonObject event = JsonParser.parseString(raw).getAsJsonObject();
+          if (!"auth".equals(str(event, "type"))) continue;
+          inbox.closed = true;
+          String code = str(obj(event, "status"), "code");
+          JsonObject p = obj(event, "payload");
+          if ((code.isEmpty() || code.equals("0") || code.equals("200")) && p.has("connections"))
+            return p;
+        } catch (RuntimeException malformed) {
+          // Ignore unrelated or malformed frames on this short-lived socket.
+        }
+      }
+      return null;
+    }
+
+    boolean expired(long now) {
+      return inbox.closed || now - deadline >= 0;
+    }
+
+    @Override
+    public void close() {
+      opening.thenAccept(WebSocket::abort);
+    }
+  }
+
   private void run() {
     String key = loadKey();
     URI uri = URI.create("ws://127.0.0.1:" + port + "/");
@@ -129,6 +192,7 @@ final class Remote {
     try {
       while (running()) {
         WebSocket socket = null;
+        SnapshotRequest request = null;
         Inbox inbox = new Inbox();
         try {
           socket =
@@ -142,11 +206,15 @@ final class Remote {
           Roster roster = new Roster();
           ArrayDeque<Update> recent = new ArrayDeque<>();
           boolean accepted = false;
+          int groupEvents = 0;
+          int retries = 0;
           long refresh = 0, lastPing = System.nanoTime(), sent = lastPing;
           while (running()) {
-            String msg = inbox.messages.poll(350, TimeUnit.MILLISECONDS);
+            String msg = inbox.messages.poll(request == null ? 250 : 40, TimeUnit.MILLISECONDS);
             long now = System.nanoTime();
             if (!running() || (inbox.closed && msg == null)) break;
+            if (roster.useCache(remember ? cache : null) && accepted)
+              publish(new View(Status.ONLINE, roster.snapshot(), groupEvents));
             while (!recent.isEmpty() && now - recent.getFirst().time() > 2_000_000_000L)
               recent.removeFirst();
             if (now - lastPing > 15_000_000_000L) {
@@ -156,14 +224,32 @@ final class Remote {
             }
             if (!accepted && now - sent > 2_000_000_000L && current.status() != Status.APPROVAL)
               publish(new View(Status.APPROVAL, Channel.EMPTY));
-            if (accepted && refresh != 0 && now - refresh >= 0) {
-              authenticate(socket, key);
+            if (accepted && request == null && refresh != 0 && now - refresh >= 0) {
+              recent.clear();
+              request = new SnapshotRequest(http, uri);
               refresh = 0;
+            }
+            if (request != null) {
+              JsonObject snapshot = request.poll(key);
+              if (snapshot != null || request.expired(now)) {
+                request.close();
+                request = null;
+                if (snapshot != null) {
+                  roster.event("auth", snapshot);
+                  for (Update u : recent) roster.event(u.type(), u.payload());
+                  publish(new View(Status.ONLINE, roster.snapshot(), groupEvents));
+                }
+                if ((snapshot == null || roster.snapshot().people().isEmpty()) && retries > 0) {
+                  retries--;
+                  refresh = now + 1_000_000_000L;
+                }
+              }
             }
             if (msg == null) continue;
             try {
               JsonObject event = JsonParser.parseString(msg).getAsJsonObject();
               String type = str(event, "type");
+              if (type.equals("groupInfo")) groupEvents++;
               JsonObject p = obj(event, "payload");
               if (!p.has("connectionId") && event.has("connectionId"))
                 p.add("connectionId", event.get("connectionId"));
@@ -185,6 +271,12 @@ final class Remote {
                 for (Update u : recent) roster.event(u.type(), u.payload());
               } else {
                 if (type.equals("connectStatusChanged") && str(p, "status").equals("0")) {
+                  if (request != null) {
+                    request.close();
+                    request = null;
+                  }
+                  refresh = 0;
+                  retries = 0;
                   String closed = str(p, "connectionId");
                   recent.removeIf(u -> closed.equals(str(u.payload(), "connectionId")));
                 }
@@ -196,13 +288,21 @@ final class Remote {
                   if (recent.size() == 128) recent.removeFirst();
                   recent.add(new Update(now, type, p));
                 }
-                if (!accepted) continue;
-                if (roster.event(type, p) && refresh == 0 && !key.isBlank())
-                  refresh = now + 550_000_000L;
+                if (!accepted) {
+                  if (type.equals("groupInfo")) roster.event(type, p);
+                  continue;
+                }
+                if (roster.event(type, p) && !key.isBlank()) {
+                  retries = 2;
+                  if (type.equals("connectStatusChanged")) refresh = now + 650_000_000L;
+                  else if (refresh == 0) refresh = now + 550_000_000L;
+                }
               }
               Channel next = roster.snapshot();
-              if (current.status() != Status.ONLINE || !current.channel().equals(next))
-                publish(new View(Status.ONLINE, next));
+              if (current.status() != Status.ONLINE
+                  || !current.channel().equals(next)
+                  || current.groupEvents() != groupEvents)
+                publish(new View(Status.ONLINE, next, groupEvents));
             } catch (RuntimeException ignored) {
               // Do not log Remote Apps payloads or credentials.
             }
@@ -212,6 +312,7 @@ final class Remote {
         } catch (Exception unavailable) {
           // TeamSpeak may start later or shut down while the game stays open.
         } finally {
+          if (request != null) request.close();
           if (socket != null) socket.abort();
         }
         publish(OFF);
